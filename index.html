@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn how Large Language Models like ChatGPT work with interactive visualizations and comprehensive explanations of tokenization, transformers, and neural networks.">
+    <meta name="keywords" content="LLM, ChatGPT, AI, Machine Learning, Neural Networks, Transformers, NLP, Education">
+    <meta name="author" content="LLM Education">
+    <meta name="theme-color" content="#1a1a2e">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="How LLMs Work - Interactive Guide">
+    <meta property="og:description" content="Learn how Large Language Models like ChatGPT work with interactive visualizations">
+    <meta property="og:type" content="website">
+    
+    <title>How LLMs Work - Interactive Guide to Large Language Models</title>
+    
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/neumorphic.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/phase2-core.css">
+    <link rel="stylesheet" href="css/pipeline.css">
+    <!-- Phase 3 CSS -->
+    <link rel="stylesheet" href="css/polish.css">
+    <link rel="stylesheet" href="css/states.css">
+
+    <link rel="stylesheet" href="css/accessibility.css">
+</head>
+<body>
+    <!-- Accessibility Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Screen Reader Announcer -->
+    <div id="a11yAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    
+    <!-- Theme Toggle Button -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <span class="theme-icon theme-icon--light">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </span>
+        <span class="theme-icon theme-icon--dark">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </span>
+    </button>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero__background"></div>
+        <div class="container">
+            <div class="hero__content fade-in">
+                <h1 class="hero__title">How Do LLMs Work?</h1>
+                <p class="hero__subtitle">Discover the magic behind ChatGPT and other Large Language Models through interactive visualizations</p>
+                <div class="hero__cta">
+                    <a href="#what-is-llm" class="btn btn--primary">Start Learning</a>
+                    <a href="#tokenization" class="btn btn--secondary">Try Interactive Demo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What is an LLM Section -->
+    <section id="what-is-llm" class="section">
+        <div class="container">
+            <h2 class="section__title slide-up">What is a Large Language Model?</h2>
+            <p class="section__description slide-up">Large Language Models are AI systems trained on vast amounts of text data to understand and generate human-like text. They power applications like ChatGPT, helping with everything from writing to coding.</p>
+            
+            <div class="cards-grid">
+                <div class="card neuro-card slide-up" style="animation-delay: 0.1s">
+                    <div class="card__icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <h3 class="card__title">Neural Networks</h3>
+                    <p class="card__description">Billions of interconnected artificial neurons working together to process and understand language patterns</p>
+                </div>
+                
+                <div class="card neuro-card slide-up" style="animation-delay: 0.2s">
+                    <div class="card__icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="card__title">Training Data</h3>
+                    <p class="card__description">Trained on trillions of words from books, websites, and documents to learn language patterns</p>
+                </div>
+                
+                <div class="card neuro-card slide-up" style="animation-delay: 0.3s">
+                    <div class="card__icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="card__title">Prediction</h3>
+                    <p class="card__description">Predicts the most likely next word based on context, creating coherent and relevant responses</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tokenization Section -->
+    <section id="tokenization" class="section section--alt">
+        <div class="container">
+            <h2 class="section__title slide-up">Step 1: Tokenization</h2>
+            <p class="section__description slide-up">Before processing text, LLMs break it down into smaller pieces called tokens. Try it yourself!</p>
+            
+            <div class="interactive-panel neuro-card slide-up">
+                <div class="input-group">
+                    <label for="tokenInput" class="input-label">Enter text to tokenize:</label>
+                    <input 
+                        type="text" 
+                        id="tokenInput" 
+                        class="neuro-input" 
+                        placeholder="Type something like 'Hello, how are you?'"
+                        aria-label="Text input for tokenization"
+                    >
+                </div>
+                
+                <div id="tokenOutput" class="token-output" role="region" aria-live="polite" aria-label="Tokenization result"></div>
+                
+                <div class="info-panel">
+                    <h4 class="info-panel__title">About Tokenization</h4>
+                    <p class="info-panel__text">Tokens can be words, parts of words, or even single characters. Common words are usually single tokens, while rare words might be split into multiple tokens.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vector Embeddings Section -->
+    <section id="embeddings" class="section">
+        <div class="container">
+            <h2 class="section__title slide-up">Step 2: Vector Embeddings</h2>
+            <p class="section__description slide-up">After tokenization, each token is converted into a high-dimensional vector that captures its meaning. Similar words end up close together in this vector space.</p>
+            
+            <div class="interactive-panel neuro-card slide-up">
+                <div id="embeddingsViz" class="embeddings-viz" aria-label="Vector embeddings visualization"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Positional Encoding Section -->
+    <section id="positional-encoding" class="section section--alt">
+        <div class="container">
+            <h2 class="section__title slide-up">Step 3: Positional Encoding</h2>
+            <p class="section__description slide-up">Unlike humans, neural networks don't inherently understand word order. Positional encoding adds position information to each token's embedding so the model knows where each word appears.</p>
+            
+            <div class="interactive-panel neuro-card slide-up">
+                <div id="positionalViz" class="positional-viz" aria-label="Positional encoding visualization"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Neural Network Basics Section -->
+    <section id="neural-network" class="section">
+        <div class="container">
+            <h2 class="section__title slide-up">Step 4: Neural Network Basics</h2>
+            <p class="section__description slide-up">Neural networks process information through layers of interconnected nodes</p>
+            
+            <div class="neural-viz neuro-card slide-up">
+                <canvas id="neuralCanvas" width="800" height="400" aria-label="Neural network visualization"></canvas>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-card neuro-card">
+                    <h4>Input Layer</h4>
+                    <p>Receives the tokenized text as numerical values</p>
+                </div>
+                <div class="info-card neuro-card">
+                    <h4>Hidden Layers</h4>
+                    <p>Process information and extract patterns</p>
+                </div>
+                <div class="info-card neuro-card">
+                    <h4>Output Layer</h4>
+                    <p>Produces predictions for the next token</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transformer Architecture Section -->
+    <section id="transformer" class="section section--alt">
+        <div class="container">
+            <h2 class="section__title slide-up">Step 5: Transformer Architecture</h2>
+            <p class="section__description slide-up">The transformer is the core architecture that makes modern LLMs possible</p>
+            
+            <div class="transformer-viz neuro-card slide-up">
+                <!-- Dynamic Pipeline Container -->
+                <div id="pipelineContainer" class="pipeline-container">
+                    <div class="pipeline-controls">
+                        <button id="runPipelineBtn" class="btn btn--primary magnetic-btn">Run Single Step</button>
+                        <button id="autoRunBtn" class="btn btn--secondary magnetic-btn">Auto-Run</button>
+                    </div>
+                    
+                    <div class="pipeline-stage" id="stageInput">
+                        <h4>1. Input Processing</h4>
+                        <div class="matrix-viz" id="vizInput"></div>
+                    </div>
+                    
+                    <div class="pipeline-arrow">⬇</div>
+                    
+                    <div class="pipeline-stage" id="stageEmbedding">
+                        <h4>2. Embeddings + Positional Encoding</h4>
+                        <div class="matrix-viz" id="vizEmbedding"></div>
+                    </div>
+                    
+                    <div class="pipeline-arrow">⬇</div>
+
+                    <div class="pipeline-stage" id="stageAttention">
+                        <h4>3. Self-Attention (Q x K x V)</h4>
+                        <div class="attention-grid" id="vizAttention">
+                            <!-- Q K V Matrices will be generated here -->
+                        </div>
+                    </div>
+                    
+                    <div class="pipeline-arrow">⬇</div>
+
+                    <div class="pipeline-stage" id="stageFeedForward">
+                        <h4>4. Feed Forward Network</h4>
+                        <div class="matrix-viz" id="vizFFN"></div>
+                    </div>
+                    
+                    <div class="pipeline-arrow">⬇</div>
+
+                    <div class="pipeline-stage" id="stageOutput">
+                        <h4>5. Output Probabilities (Softmax)</h4>
+                        <div class="probs-viz" id="vizOutput"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Attention Mechanism Section -->
+    <section id="attention" class="section">
+        <div class="container">
+            <h2 class="section__title slide-up">Step 6: Attention Mechanism</h2>
+            <p class="section__description slide-up">Attention allows the model to focus on relevant parts of the input when making predictions</p>
+            
+            <div class="attention-panel neuro-card slide-up">
+                <div id="attentionViz" class="attention-viz" aria-label="Attention mechanism heatmap"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Context Window Section -->
+    <section id="context-window" class="section section--alt">
+        <div class="container">
+            <h2 class="section__title slide-up">Step 7: Context Window</h2>
+            <p class="section__description slide-up">LLMs can only process a fixed amount of text at a time. This "context window" determines how much the model can see and remember during a conversation.</p>
+            
+            <div class="interactive-panel neuro-card slide-up">
+                <div id="contextViz" class="context-viz" aria-label="Context window visualization"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Text Prediction Section -->
+    <section id="prediction" class="section section--alt">
+        <div class="container">
+            <h2 class="section__title slide-up">Step 8: Text Prediction</h2>
+            <p class="section__description slide-up">See how LLMs predict the next word with probability distributions</p>
+            
+            <div class="prediction-panel neuro-card slide-up">
+                <div class="input-group">
+                    <label for="predInput" class="input-label">Start a sentence:</label>
+                    <input 
+                        type="text" 
+                        id="predictInput" 
+                        class="neuro-input" 
+                        placeholder="The weather today is..."
+                        aria-label="Text input for prediction"
+                    >
+                </div>
+                
+                <div class="temperature-control">
+                    <label for="tempSlider" class="input-label">
+                        Temperature: <span id="tempValue">0.7</span>
+                    </label>
+                    <input 
+                        type="range" 
+                        id="tempSlider" 
+                        class="neuro-slider" 
+                        min="0" 
+                        max="2" 
+                        step="0.1" 
+                        value="0.7"
+                        aria-label="Temperature slider"
+                    >
+                    <p class="slider-note">Higher = more creative, Lower = more predictable</p>
+                </div>
+                
+                <div id="predictionResults" class="prediction-results"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Process Section -->
+    <section id="training" class="section">
+        <div class="container">
+            <h2 class="section__title slide-up">Step 9: Training Process</h2>
+            <p class="section__description slide-up">LLMs undergo multiple training stages to become helpful and safe</p>
+            
+            <div class="timeline neuro-card slide-up">
+                <div class="timeline-item">
+                    <div class="timeline-marker">1</div>
+                    <div class="timeline-content">
+                        <h4>Pre-training</h4>
+                        <p>The model learns from massive amounts of unlabeled text data, predicting the next word billions of times</p>
+                        <span class="timeline-meta">Months of training on thousands of GPUs</span>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker">2</div>
+                    <div class="timeline-content">
+                        <h4>Fine-tuning</h4>
+                        <p>The model is refined on specific tasks with labeled examples to improve quality and relevance</p>
+                        <span class="timeline-meta">Days to weeks of specialized training</span>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker">3</div>
+                    <div class="timeline-content">
+                        <h4>RLHF (Reinforcement Learning from Human Feedback)</h4>
+                        <p>Human reviewers rank model outputs, teaching it to be more helpful, harmless, and honest</p>
+                        <span class="timeline-meta">Continuous improvement process</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parameters Control Section -->
+    <section id="parameters" class="section section--alt">
+        <div class="container">
+            <h2 class="section__title slide-up">Step 10: Control Parameters</h2>
+            <p class="section__description slide-up">Adjust these parameters to control how the model generates text</p>
+            
+            <div class="params-panel neuro-card slide-up">
+                <div class="param-control">
+                    <label for="paramTemp" class="input-label">
+                        Temperature: <span id="paramTempValue">1.0</span>
+                    </label>
+                    <input type="range" id="paramTemp" class="neuro-slider" min="0" max="2" step="0.1" value="1.0">
+                    <p class="param-description">Controls randomness. 0 = deterministic, 2 = very random</p>
+                </div>
+                
+                <div class="param-control">
+                    <label for="paramTopK" class="input-label">
+                        Top-K: <span id="paramTopKValue">50</span>
+                    </label>
+                    <input type="range" id="paramTopK" class="neuro-slider" min="1" max="100" step="1" value="50">
+                    <p class="param-description">Only consider top K most likely tokens</p>
+                </div>
+                
+                <div class="param-control">
+                    <label for="paramTopP" class="input-label">
+                        Top-P (Nucleus): <span id="paramTopPValue">0.9</span>
+                    </label>
+                    <input type="range" id="paramTopP" class="neuro-slider" min="0" max="1" step="0.05" value="0.9">
+                    <p class="param-description">Consider tokens with cumulative probability up to P</p>
+                </div>
+                
+                <div class="param-demo">
+                    <h4>Live Demo:</h4>
+                    <p id="paramDemo" class="param-demo-text">Adjust the sliders above to see how they affect text generation behavior</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Limitations Section -->
+    <section id="limitations" class="section">
+        <div class="container">
+            <h2 class="section__title slide-up">Limitations of LLMs</h2>
+            <p class="section__description slide-up">While powerful, LLMs have important limitations to understand</p>
+            
+            <div class="limitation-grid">
+                <div class="limitation-card neuro-card slide-up" style="animation-delay: 0.1s">
+                    <div class="limitation-icon">⚠️</div>
+                    <h4>Hallucinations</h4>
+                    <p>Models can confidently generate incorrect or made-up information</p>
+                </div>
+                
+                <div class="limitation-card neuro-card slide-up" style="animation-delay: 0.2s">
+                    <div class="limitation-icon">📅</div>
+                    <h4>Knowledge Cutoff</h4>
+                    <p>Training data is frozen at a specific date, so models lack recent information</p>
+                </div>
+                
+                <div class="limitation-card neuro-card slide-up" style="animation-delay: 0.3s">
+                    <div class="limitation-icon">🧮</div>
+                    <h4>Mathematical Reasoning</h4>
+                    <p>While improving, complex calculations and logic can still be challenging</p>
+                </div>
+                
+                <div class="limitation-card neuro-card slide-up" style="animation-delay: 0.4s">
+                    <div class="limitation-icon">🎭</div>
+                    <h4>Bias</h4>
+                    <p>Models can reflect biases present in their training data</p>
+                </div>
+                
+                <div class="limitation-card neuro-card slide-up" style="animation-delay: 0.5s">
+                    <div class="limitation-icon">🔍</div>
+                    <h4>Context Length</h4>
+                    <p>Limited to processing a fixed amount of text at once</p>
+                </div>
+                
+                <div class="limitation-card neuro-card slide-up" style="animation-delay: 0.6s">
+                    <div class="limitation-icon">🌐</div>
+                    <h4>No Real Understanding</h4>
+                    <p>Models process patterns, not true comprehension like humans</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety Section -->
+    <section id="safety" class="section section--alt">
+        <div class="container">
+            <h2 class="section__title slide-up">Safety and Responsible AI</h2>
+            <p class="section__description slide-up">Building safe and beneficial AI systems requires multiple layers of protection</p>
+            
+            <div class="safety-grid">
+                <div class="safety-card neuro-card slide-up">
+                    <h4>Content Filtering</h4>
+                    <p>Multi-layer filtering systems prevent harmful or inappropriate outputs</p>
+                </div>
+                
+                <div class="safety-card neuro-card slide-up">
+                    <h4>Alignment Research</h4>
+                    <p>Ongoing research to ensure AI systems align with human values and intentions</p>
+                </div>
+                
+                <div class="safety-card neuro-card slide-up">
+                    <h4>Red Teaming</h4>
+                    <p>Experts actively try to break the system to find and fix vulnerabilities</p>
+                </div>
+                
+                <div class="safety-card neuro-card slide-up">
+                    <h4>Transparency</h4>
+                    <p>Clear communication about capabilities, limitations, and potential risks</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion Section -->
+    <section id="conclusion" class="section">
+        <div class="container">
+            <div class="conclusion-content neuro-card slide-up">
+                <h2 class="conclusion__title">You Now Understand LLMs!</h2>
+                <p class="conclusion__text">
+                    Large Language Models are remarkable achievements in AI, combining neural networks, 
+                    transformers, and attention mechanisms to process and generate human-like text. 
+                    From tokenization to prediction, you've explored the key concepts that power ChatGPT 
+                    and similar systems.
+                </p>
+                <p class="conclusion__text">
+                    Remember: LLMs are powerful tools, but they're not perfect. Use them wisely, 
+                    verify important information, and always consider their limitations.
+                </p>
+                <div class="conclusion__cta">
+                    <a href="#hero" class="btn btn--primary">Back to Top</a>
+                    <a href="#tokenization" class="btn btn--secondary">Try Demos Again</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer__text">Built with ❤️ to demystify AI | © 2026 LLM Education</p>
+        </div>
+    </footer>
+
+    <!-- Phase 3 Core Architecture (load first) -->
+    <script src="js/core/event-bus.js"></script>
+    <script src="js/core/state-manager.js"></script>
+    <script src="js/core/error-handler.js"></script>
+    <script src="js/core/performance.js"></script>
+    <script src="js/core/security.js"></script>
+    <script src="js/core/future-ready.js"></script>
+    
+    <!-- JavaScript Files -->
+    <script src="js/theme.js"></script>
+    <script src="js/tokenizer.js"></script>
+    <script src="js/predictor.js"></script>
+    <script src="js/attention.js"></script>
+    <script src="js/neural.js"></script>
+
+    <script src="js/llm-pipeline.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- Phase 3 Feature Modules -->
+    <script src="js/accessibility.js"></script>
+    <script src="js/embeddings.js"></script>
+    <script src="js/positional-encoding.js"></script>
+    <script src="js/context-window.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+/* ============================================
+   LLM PIPELINE VISUALIZATION
+   ============================================ */
+
+.pipeline-container {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.pipeline-controls {
+    margin-bottom: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.pipeline-stage {
+    width: 100%;
+    max-width: 800px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.pipeline-stage.active {
+    background: rgba(79, 70, 229, 0.1);
+    border-color: rgba(79, 70, 229, 0.5);
+    box-shadow: 0 0 20px rgba(79, 70, 229, 0.2);
+    transform: scale(1.02);
+}
+
+.pipeline-stage h4 {
+    text-align: center;
+    color: var(--color-accent-secondary);
+    margin-bottom: 15px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+}
+
+.pipeline-arrow {
+    font-size: 24px;
+    color: var(--color-text-tertiary);
+    animation: bounce 2s infinite;
+}
+
+/* Matrix Visualization Grid */
+.matrix-viz {
+    display: grid;
+    gap: 4px;
+    justify-content: center;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.matrix-row {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+}
+
+.matrix-cell {
+    width: 30px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: rgba(255,255,255,0.85);
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.matrix-cell.highlight {
+    background: var(--color-accent-primary);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 0 10px var(--color-accent-primary);
+}
+
+/* Attention Grid specifics */
+.attention-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    .attention-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.attn-block {
+    text-align: center;
+}
+
+.attn-title {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+/* Output Probs */
+.prob-bar {
+    height: 24px;
+    background: rgba(255, 255, 255, 0.1);
+    margin-bottom: 5px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.prob-fill {
+    height: 100%;
+    background: var(--color-accent-gradient);
+    transition: width 0.3s ease;
+}
+
+.prob-label {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: white;
+    text-shadow: 0 1px 2px black;
+}

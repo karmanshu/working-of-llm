@@ -1,0 +1,526 @@
+/* ============================================
+   STATES.CSS - Complete UI State Coverage
+   Every component, every state
+   Phase 3 Final God Mode
+   ============================================ */
+
+/* ==================== GENERIC STATE STYLES ==================== */
+
+/* Idle State (default) */
+.state-idle {
+    transition: all var(--transition-base);
+}
+
+/* Hover State */
+.state-hover:hover,
+.state--hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-neuro-2);
+}
+
+/* Active/Pressed State */
+.state-active:active,
+.state--active {
+    transform: scale(0.98);
+    box-shadow: var(--shadow-neuro-inset);
+}
+
+/* Focus State */
+.state-focus:focus,
+.state--focus {
+    outline: 3px solid var(--color-accent-primary);
+    outline-offset: 3px;
+}
+
+/* Focus Within */
+.state-focus-within:focus-within {
+    box-shadow: var(--shadow-neuro-2), 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+/* ==================== LOADING STATES ==================== */
+
+/* Loading - Generic */
+.state--loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.state--loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
+    border: 3px solid rgba(79, 70, 229, 0.3);
+    border-top-color: var(--color-accent-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    z-index: 10;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Loading - Button */
+.btn.state--loading {
+    color: transparent;
+}
+
+/* Loading - Card */
+.card.state--loading .card__content {
+    visibility: hidden;
+}
+
+/* Loading - Skeleton */
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        var(--color-surface) 25%,
+        var(--color-surface-elevated) 37%,
+        var(--color-surface) 63%
+    );
+    background-size: 400% 100%;
+    animation: skeleton-loading 1.4s ease infinite;
+}
+
+@keyframes skeleton-loading {
+    0% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.skeleton-text {
+    height: 1em;
+    border-radius: 4px;
+    margin-bottom: 0.5em;
+}
+
+.skeleton-title {
+    height: 2em;
+    width: 60%;
+    border-radius: 4px;
+    margin-bottom: 1em;
+}
+
+.skeleton-button {
+    height: 48px;
+    width: 120px;
+    border-radius: var(--radius-md);
+}
+
+.skeleton-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+}
+
+.skeleton-card {
+    height: 200px;
+    border-radius: var(--radius-lg);
+}
+
+/* ==================== DISABLED STATES ==================== */
+
+.state--disabled,
+[disabled],
+.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+    filter: grayscale(0.3);
+}
+
+/* Disabled Button */
+.btn.state--disabled,
+.btn:disabled {
+    background: var(--color-surface);
+    color: var(--color-text-tertiary);
+    box-shadow: none;
+    transform: none;
+}
+
+/* Disabled Input */
+.neuro-input:disabled,
+.neuro-select:disabled {
+    background: var(--color-bg-secondary);
+    cursor: not-allowed;
+}
+
+/* ==================== ERROR STATES ==================== */
+
+.state--error {
+    border-color: var(--color-error) !important;
+    animation: shake 0.5s ease;
+}
+
+.state--error::before {
+    content: '⚠';
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-error);
+}
+
+/* Error Input */
+.neuro-input.state--error {
+    box-shadow: 
+        var(--shadow-neuro-inset),
+        0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+/* Error Message */
+.error-message {
+    color: var(--color-error);
+    font-size: var(--font-size-sm);
+    margin-top: var(--spacing-xs);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.error-message::before {
+    content: '✕';
+    display: inline-flex;
+    width: 16px;
+    height: 16px;
+    background: var(--color-error);
+    color: white;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+}
+
+/* Error Card */
+.card.state--error {
+    border: 2px solid var(--color-error);
+    background: rgba(239, 68, 68, 0.05);
+}
+
+/* ==================== SUCCESS STATES ==================== */
+
+.state--success {
+    border-color: var(--color-success) !important;
+}
+
+/* Success Input */
+.neuro-input.state--success {
+    box-shadow: 
+        var(--shadow-neuro-inset),
+        0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.neuro-input.state--success::after {
+    content: '✓';
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-success);
+}
+
+/* Success Message */
+.success-message {
+    color: var(--color-success);
+    font-size: var(--font-size-sm);
+    margin-top: var(--spacing-xs);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.success-message::before {
+    content: '✓';
+    display: inline-flex;
+    width: 16px;
+    height: 16px;
+    background: var(--color-success);
+    color: white;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+}
+
+/* Success Card */
+.card.state--success {
+    border: 2px solid var(--color-success);
+    background: rgba(16, 185, 129, 0.05);
+}
+
+/* Success animation */
+@keyframes successPop {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.success-animation {
+    animation: successPop 0.4s var(--ease-spring);
+}
+
+/* ==================== EMPTY STATES ==================== */
+
+.state--empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-3xl);
+    text-align: center;
+    color: var(--color-text-tertiary);
+}
+
+.state--empty .empty-icon {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-lg);
+    opacity: 0.5;
+}
+
+.state--empty .empty-title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text-secondary);
+}
+
+.state--empty .empty-description {
+    font-size: var(--font-size-base);
+    max-width: 300px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.state--empty .empty-action {
+    margin-top: var(--spacing-md);
+}
+
+/* Empty List */
+.list.state--empty::before {
+    content: '📭';
+    display: block;
+    font-size: 3rem;
+    text-align: center;
+    padding: var(--spacing-2xl);
+}
+
+/* ==================== OVERFLOW STATES ==================== */
+
+.state--overflow {
+    position: relative;
+}
+
+.state--overflow::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(to top, var(--color-surface) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+/* Overflow indicator */
+.overflow-indicator {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--color-text-tertiary);
+    font-size: var(--font-size-sm);
+    animation: bounce 2s infinite;
+}
+
+/* Scrollable overflow */
+.state--scrollable {
+    overflow-y: auto;
+    max-height: 400px;
+    position: relative;
+}
+
+.state--scrollable::after {
+    content: '';
+    position: sticky;
+    bottom: 0;
+    display: block;
+    height: 40px;
+    background: linear-gradient(to top, var(--color-surface), transparent);
+    pointer-events: none;
+}
+
+/* ==================== WARNING STATES ==================== */
+
+.state--warning {
+    border-color: var(--color-warning) !important;
+}
+
+.warning-message {
+    color: var(--color-warning);
+    font-size: var(--font-size-sm);
+    margin-top: var(--spacing-xs);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.warning-message::before {
+    content: '!';
+    display: inline-flex;
+    width: 16px;
+    height: 16px;
+    background: var(--color-warning);
+    color: white;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* ==================== INFO STATES ==================== */
+
+.state--info {
+    border-color: var(--color-info) !important;
+}
+
+.info-message {
+    color: var(--color-info);
+    font-size: var(--font-size-sm);
+    margin-top: var(--spacing-xs);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.info-message::before {
+    content: 'i';
+    display: inline-flex;
+    width: 16px;
+    height: 16px;
+    background: var(--color-info);
+    color: white;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+    font-style: italic;
+    flex-shrink: 0;
+}
+
+/* ==================== SELECTED STATES ==================== */
+
+.state--selected {
+    background: rgba(79, 70, 229, 0.1);
+    border-color: var(--color-accent-primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.state--selected::before {
+    content: '✓';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 20px;
+    height: 20px;
+    background: var(--color-accent-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+/* ==================== TRANSITION HELPERS ==================== */
+
+.transition-all {
+    transition: all var(--transition-base);
+}
+
+.transition-fast {
+    transition: all var(--transition-fast);
+}
+
+.transition-slow {
+    transition: all var(--transition-slow);
+}
+
+/* ==================== PULSE INDICATORS ==================== */
+
+.pulse-dot {
+    position: relative;
+}
+
+.pulse-dot::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    background: var(--color-success);
+    border-radius: 50%;
+    animation: pulse-indicator 2s infinite;
+}
+
+@keyframes pulse-indicator {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.5);
+        opacity: 0.5;
+    }
+}
+
+/* ==================== DRAGGING STATES ==================== */
+
+.state--dragging {
+    opacity: 0.5;
+    cursor: grabbing !important;
+    transform: rotate(2deg);
+}
+
+.state--drag-over {
+    border: 2px dashed var(--color-accent-primary);
+    background: rgba(79, 70, 229, 0.05);
+}
+
+/* ==================== EXPANDED/COLLAPSED STATES ==================== */
+
+.state--expanded {
+    max-height: 1000px;
+    opacity: 1;
+    transition: max-height 0.5s ease, opacity 0.3s ease;
+}
+
+.state--collapsed {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, opacity 0.2s ease;
+}
+
+/* ==================== SHAKE ANIMATION ==================== */
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* ==================== BOUNCE ANIMATION ==================== */
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}

@@ -1,0 +1,219 @@
+/* ============================================
+   ACCESSIBILITY.CSS - Ultra Accessibility Mode
+   Phase 3 Final God Mode
+   ============================================ */
+
+/* Dyslexia Font Import */
+@import url('https://fonts.cdnfonts.com/css/opendyslexic');
+
+/* ==================== ACCESSIBILITY PANEL ==================== */
+.accessibility-panel {
+    position: fixed;
+    top: 220px;
+    right: max(0.75rem, env(safe-area-inset-right));
+    width: 260px;
+    max-height: calc(100vh - 260px);
+    background: rgba(15, 15, 25, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    z-index: 9990;
+    padding: 16px;
+    transform: translateX(320px);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    overflow-y: auto;
+}
+
+.accessibility-panel.active { 
+    transform: translateX(0); 
+    opacity: 1; 
+}
+
+.a11y-toggle {
+    position: fixed;
+    top: 160px;
+    right: max(0.75rem, env(safe-area-inset-right));
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #10b981;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    z-index: 300;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.a11y-toggle:hover { 
+    transform: scale(1.05); 
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+}
+
+.a11y-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.a11y-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.a11y-option-label { font-size: 12px; color: #ccc; }
+
+.a11y-switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.a11y-switch.active { background: #10b981; }
+
+.a11y-switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.a11y-switch.active::after { transform: translateX(20px); }
+
+/* ==================== DYSLEXIA MODE ==================== */
+body.dyslexia-mode,
+body.dyslexia-mode * {
+    font-family: 'OpenDyslexic', sans-serif !important;
+    letter-spacing: 0.1em !important;
+    word-spacing: 0.2em !important;
+    line-height: 2 !important;
+}
+
+body.dyslexia-mode p,
+body.dyslexia-mode li,
+body.dyslexia-mode span {
+    max-width: 70ch;
+}
+
+/* ==================== HIGH CONTRAST MODE ==================== */
+body.high-contrast-mode {
+    --color-bg-primary: #000 !important;
+    --color-bg-secondary: #111 !important;
+    --color-text-primary: #fff !important;
+    --color-text-secondary: #fff !important;
+    --color-accent-primary: #00ff00 !important;
+}
+
+body.high-contrast-mode * {
+    border-color: #fff !important;
+    text-shadow: none !important;
+}
+
+body.high-contrast-mode a,
+body.high-contrast-mode button { text-decoration: underline; }
+
+body.high-contrast-mode .neuro-card,
+body.high-contrast-mode .card { border: 2px solid #fff !important; }
+
+/* ==================== REDUCED MOTION MODE ==================== */
+body.reduced-motion-mode *,
+body.reduced-motion-mode *::before,
+body.reduced-motion-mode *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+}
+
+/* ==================== LARGE TEXT MODE ==================== */
+body.large-text-mode { font-size: 20px !important; }
+body.large-text-mode h1 { font-size: 3rem !important; }
+body.large-text-mode h2 { font-size: 2.5rem !important; }
+body.large-text-mode h3 { font-size: 2rem !important; }
+body.large-text-mode p, body.large-text-mode li { font-size: 1.25rem !important; }
+
+/* ==================== KEYBOARD FOCUS MODE ==================== */
+body.keyboard-mode *:focus {
+    outline: 4px solid #00ff00 !important;
+    outline-offset: 4px !important;
+}
+
+/* ==================== SKIP LINKS ==================== */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    background: var(--color-accent-primary);
+    color: white;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    z-index: 100000;
+    transition: top 0.3s ease;
+}
+
+.skip-link:focus { top: 10px; }
+
+/* ==================== SCREEN READER ONLY ==================== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.sr-only-focusable:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+}
+
+/* ==================== FOCUS TRAP INDICATOR ==================== */
+.focus-trap-active { box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.5) inset !important; }
+
+/* ==================== ANNOUNCEMENT REGION ==================== */
+.a11y-announcer {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+[data-theme="light"] .accessibility-panel { background: rgba(255, 255, 255, 0.95); }
+[data-theme="light"] .a11y-title { color: #333; }
+[data-theme="light"] .a11y-option-label { color: #666; }

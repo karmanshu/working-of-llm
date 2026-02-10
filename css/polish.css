@@ -1,0 +1,526 @@
+/* ============================================
+   POLISH.CSS - Final UI Polish & Refinements
+   Golden Ratio, Typography, Micro-interactions
+   Phase 3 Final God Mode
+   ============================================ */
+
+/* ==================== GOLDEN RATIO SPACING ==================== */
+:root {
+    /* Golden Ratio: 1.618 */
+    --phi: 1.618;
+    
+    /* Golden spacing scale */
+    --space-golden-1: 0.382rem;   /* ~6px */
+    --space-golden-2: 0.618rem;   /* ~10px */
+    --space-golden-3: 1rem;       /* ~16px */
+    --space-golden-4: 1.618rem;   /* ~26px */
+    --space-golden-5: 2.618rem;   /* ~42px */
+    --space-golden-6: 4.236rem;   /* ~68px */
+    --space-golden-7: 6.854rem;   /* ~110px */
+    
+    /* Golden ratio typography scale */
+    --type-golden-xs: 0.618rem;
+    --type-golden-sm: 0.764rem;
+    --type-golden-base: 1rem;
+    --type-golden-md: 1.236rem;
+    --type-golden-lg: 1.618rem;
+    --type-golden-xl: 2rem;
+    --type-golden-2xl: 2.618rem;
+    --type-golden-3xl: 3.236rem;
+    --type-golden-4xl: 4.236rem;
+    --type-golden-hero: 5.236rem;
+    
+    /* Perfect line heights */
+    --line-golden: 1.618;
+    --line-tight: 1.25;
+    --line-reading: 1.75;
+    
+    /* Letter spacing scale */
+    --tracking-tight: -0.025em;
+    --tracking-normal: 0;
+    --tracking-wide: 0.025em;
+    --tracking-wider: 0.05em;
+    --tracking-widest: 0.1em;
+    
+    /* Physics-based timing functions */
+    --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --ease-smooth: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-snap: cubic-bezier(0.5, 0, 0.1, 1);
+    --ease-inertia: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-momentum: cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    
+    /* Dynamic ambient light */
+    --ambient-color: rgba(79, 70, 229, 0.05);
+    --ambient-highlight: rgba(255, 255, 255, 0.03);
+    
+    /* Depth layers */
+    --depth-1: translateZ(0);
+    --depth-2: translateZ(10px);
+    --depth-3: translateZ(20px);
+    --depth-4: translateZ(40px);
+    --depth-5: translateZ(80px);
+}
+
+/* ==================== TYPOGRAPHY POLISH ==================== */
+
+/* Perfect vertical rhythm */
+.section__title {
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--line-tight);
+    font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.section__description {
+    letter-spacing: var(--tracking-normal);
+    line-height: var(--line-reading);
+    max-width: 65ch; /* Optimal reading width */
+    text-wrap: balance;
+}
+
+/* Text rendering optimization */
+body {
+    text-rendering: optimizeLegibility;
+    font-variant-ligatures: common-ligatures;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Responsive typography */
+@supports (font-size: clamp(1rem, 1vw, 2rem)) {
+    .hero__title {
+        font-size: clamp(2.5rem, 5vw + 1rem, 5.5rem);
+    }
+    
+    .section__title {
+        font-size: clamp(1.75rem, 3vw + 0.5rem, 2.5rem);
+    }
+    
+    .section__description {
+        font-size: clamp(1rem, 1vw + 0.5rem, 1.25rem);
+    }
+}
+
+/* ==================== OPTICAL ALIGNMENT ==================== */
+
+/* Visual padding corrections */
+.btn {
+    padding: 0.875em 1.75em;
+    /* Optical vertical centering */
+    padding-bottom: calc(0.875em - 2px);
+}
+
+.card__icon {
+    /* Optical centering for icons */
+    margin-left: -2px;
+}
+
+/* ==================== PHYSICS-BASED INTERACTIONS ==================== */
+
+/* Magnetic hover effect */
+.magnetic {
+    transition: transform 0.1s var(--ease-smooth);
+    will-change: transform;
+}
+
+/* Inertial transform */
+.inertial {
+    transition: transform 0.6s var(--ease-inertia);
+}
+
+/* Momentum scroll feel */
+.momentum {
+    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+    overscroll-behavior-y: contain;
+}
+
+/* Elastic bounce on click */
+.elastic-press {
+    transition: transform 0.4s var(--ease-spring);
+}
+
+.elastic-press:active {
+    transform: scale(0.95);
+}
+
+/* ==================== ENHANCED HOVER STATES ==================== */
+
+/* Weighted hover lift */
+.hover-weighted {
+    transition: 
+        transform 0.5s var(--ease-smooth),
+        box-shadow 0.5s var(--ease-smooth);
+}
+
+.hover-weighted:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 
+        0 20px 40px -10px rgba(0, 0, 0, 0.3),
+        0 8px 20px -8px rgba(79, 70, 229, 0.2);
+}
+
+/* Luxury glow effect */
+.luxury-glow {
+    position: relative;
+}
+
+.luxury-glow::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, 
+        rgba(79, 70, 229, 0) 0%,
+        rgba(79, 70, 229, 0.5) 50%,
+        rgba(124, 58, 237, 0) 100%);
+    opacity: 0;
+    filter: blur(20px);
+    transition: opacity 0.5s var(--ease-smooth);
+    z-index: -1;
+}
+
+.luxury-glow:hover::after {
+    opacity: 1;
+}
+
+/* ==================== DYNAMIC SHADOWS ==================== */
+
+/* Real-time shadow based on element position */
+.dynamic-shadow {
+    --shadow-x: 0px;
+    --shadow-y: 8px;
+    box-shadow: 
+        var(--shadow-x) var(--shadow-y) 20px rgba(0, 0, 0, 0.3),
+        calc(var(--shadow-x) * 0.5) calc(var(--shadow-y) * 0.5) 10px rgba(0, 0, 0, 0.2);
+    transition: box-shadow 0.1s ease-out;
+}
+
+/* Depth perception shadow */
+.depth-shadow {
+    box-shadow:
+        0 1px 1px rgba(0,0,0,0.08),
+        0 2px 2px rgba(0,0,0,0.08),
+        0 4px 4px rgba(0,0,0,0.08),
+        0 8px 8px rgba(0,0,0,0.08),
+        0 16px 16px rgba(0,0,0,0.08);
+}
+
+/* ==================== AMBIENT LIGHTING ==================== */
+
+/* Ambient light simulation */
+.ambient-lit {
+    position: relative;
+}
+
+.ambient-lit::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--ambient-color) 0%,
+        transparent 50%
+    );
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.ambient-lit:hover::before {
+    opacity: 1;
+}
+
+/* Surface highlight */
+.surface-highlight {
+    background: linear-gradient(
+        135deg,
+        var(--ambient-highlight) 0%,
+        transparent 50%
+    );
+}
+
+/* ==================== DEPTH OF FIELD ==================== */
+
+/* Focus spotlight effect */
+.focus-spotlight {
+    transition: filter 0.5s ease;
+}
+
+.focus-spotlight:not(:hover):not(:focus-within) {
+    filter: blur(0px);
+}
+
+.focus-container:has(.focus-spotlight:hover) .focus-spotlight:not(:hover) {
+    filter: blur(2px);
+    opacity: 0.7;
+}
+
+/* ==================== MOTION EFFECTS ==================== */
+
+/* Subtle motion blur on fast transitions */
+@keyframes motionBlur {
+    0%, 100% {
+        filter: blur(0);
+    }
+    50% {
+        filter: blur(1px);
+    }
+}
+
+.motion-blur-transition {
+    animation: motionBlur 0.2s ease-out;
+}
+
+/* Parallax depth layers - DISABLED: These cause layout issues
+.parallax-deep { transform: translateZ(-100px) scale(2); }
+.parallax-mid { transform: translateZ(-50px) scale(1.5); }
+.parallax-close { transform: translateZ(0); }
+.parallax-front { transform: translateZ(50px) scale(0.75); }
+*/
+
+/* ==================== MICRO-INTERACTIONS ==================== */
+
+/* Subtle pulse on load */
+@keyframes subtlePulse {
+    0%, 100% {
+        box-shadow: var(--shadow-neuro-1);
+    }
+    50% {
+        box-shadow: var(--shadow-neuro-2);
+    }
+}
+
+.pulse-on-load {
+    animation: subtlePulse 2s ease-in-out 1;
+}
+
+/* Ripple on interaction */
+.ripple-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple-effect .ripple-wave {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(0);
+    animation: rippleWave 0.6s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes rippleWave {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* ==================== ENHANCED SCROLLBAR ==================== */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg-secondary);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+    border-radius: 5px;
+    border: 2px solid var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--color-accent-secondary), var(--color-accent-primary));
+}
+
+/* Firefox scrollbar */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-accent-primary) var(--color-bg-secondary);
+}
+
+/* ==================== SELECTION STYLING ==================== */
+
+::selection {
+    background: var(--color-accent-primary);
+    color: white;
+}
+
+::-moz-selection {
+    background: var(--color-accent-primary);
+    color: white;
+}
+
+/* ==================== FOCUS RING ==================== */
+
+:focus-visible {
+    outline: 3px solid var(--color-accent-primary);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+/* ==================== GLASSMORPHISM ENHANCEMENT ==================== */
+
+.glass-ultra {
+    background: rgba(30, 30, 48, 0.4);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+        0 4px 6px rgba(0, 0, 0, 0.1),
+        0 1px 3px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Light mode glass */
+[data-theme="light"] .glass-ultra {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* ==================== GRADIENT POLISH ==================== */
+
+.gradient-premium {
+    background: linear-gradient(
+        135deg,
+        #667eea 0%,
+        #764ba2 30%,
+        #6B8DD6 70%,
+        #8E37D7 100%
+    );
+    background-size: 200% 200%;
+    animation: gradientPremium 15s ease infinite;
+}
+
+@keyframes gradientPremium {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ==================== SMOOTH ENTRANCES ==================== */
+
+.entrance-fade {
+    animation: entranceFade 1s var(--ease-smooth) forwards;
+}
+
+@keyframes entranceFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.entrance-scale {
+    animation: entranceScale 0.8s var(--ease-spring) forwards;
+}
+
+@keyframes entranceScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ==================== CARD POLISH ==================== */
+
+.card-polished {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+.card-polished::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255,255,255,0.15), 
+        transparent);
+}
+
+/* ==================== BUTTON POLISH ==================== */
+
+.btn-polished {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.btn-polished::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    transition: left 0.5s;
+}
+
+.btn-polished:hover::before {
+    left: 100%;
+}
+
+/* ==================== INPUT POLISH ==================== */
+
+.input-polished {
+    transition: 
+        box-shadow 0.3s var(--ease-smooth),
+        transform 0.2s var(--ease-smooth),
+        border-color 0.3s ease;
+}
+
+.input-polished:focus {
+    transform: scale(1.01);
+    box-shadow: 
+        var(--shadow-neuro-inset),
+        0 0 0 4px rgba(79, 70, 229, 0.15);
+}
+
+/* ==================== LOADING POLISH ==================== */
+
+.skeleton-shimmer {
+    background: linear-gradient(
+        90deg,
+        var(--color-surface) 25%,
+        var(--color-surface-elevated) 50%,
+        var(--color-surface) 75%
+    );
+    background-size: 200% 100%;
+    animation: skeletonShimmer 1.5s infinite;
+}
+
+@keyframes skeletonShimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
